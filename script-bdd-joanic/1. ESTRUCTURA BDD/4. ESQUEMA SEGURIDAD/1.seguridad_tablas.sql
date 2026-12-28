@@ -55,13 +55,13 @@ CREATE TABLE seguridad.se_servicio_audiencia
 /****** Object:  Table seguridad.se_cliente_audiencia ******/
 CREATE TABLE seguridad.se_cliente_audiencia
 (
-  cl_id                  integer     NOT NULL,
-  au_id                  integer     NOT NULL,
-  cl_usuario_ing         varchar(16) NOT NULL,
+  cl_id                  varchar(100) NOT NULL,
+  au_id                  integer      NOT NULL,
+  cl_usuario_ing         varchar(16)  NOT NULL,
   cl_fecha_ing           timestamp without time zone NOT NULL,
-  cl_usuario_act         varchar(16) NULL,
+  cl_usuario_act         varchar(16)  NULL,
   cl_fecha_act           timestamp without time zone NULL,
-  cl_estado              varchar(5)  NOT NULL,
+  cl_estado              varchar(5)   NOT NULL,
   CONSTRAINT "PK_se_cliente_audiencia" PRIMARY KEY (cl_id, au_id),
   CONSTRAINT "FK_se_cliente_audiencia_se_audiencia_au_id" FOREIGN KEY (au_id) REFERENCES seguridad.se_audiencia (au_id)
 );
