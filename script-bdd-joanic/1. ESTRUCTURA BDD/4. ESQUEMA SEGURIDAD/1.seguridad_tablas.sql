@@ -55,30 +55,30 @@ CREATE TABLE seguridad.se_servicio_audiencia
 /****** Object:  Table seguridad.se_cliente_audiencia ******/
 CREATE TABLE seguridad.se_oauth_cliente
 (
-  ac_id                  SERIAL       PRIMARY KEY,
-  ac_codigo              varchar(100) NOT NULL,
-  ac_descripcion         varchar(150) NOT NULL,
-  ac_usuario_ing         varchar(16)  NOT NULL,
-  ac_fecha_ing           timestamp without time zone NOT NULL,
-  ac_usuario_act         varchar(16)  NULL,
-  ac_fecha_act           timestamp without time zone NULL,
-  ac_estado              varchar(5)   NOT NULL
+  oc_id                  SERIAL       PRIMARY KEY,
+  oc_codigo              varchar(100) NOT NULL,
+  oc_descripcion         varchar(150) NOT NULL,
+  oc_usuario_ing         varchar(16)  NOT NULL,
+  oc_fecha_ing           timestamp without time zone NOT NULL,
+  oc_usuario_act         varchar(16)  NULL,
+  oc_fecha_act           timestamp without time zone NULL,
+  oc_estado              varchar(5)   NOT NULL
 );
 /****** Índices para optimizar búsquedas ******/
-CREATE INDEX idx_se_oauth_cliente_ac_codigo
-    ON seguridad.se_oauth_cliente (ac_codigo);
+CREATE INDEX idx_se_oauth_cliente_oc_codigo
+    ON seguridad.se_oauth_cliente (oc_codigo);
 
 /****** Object:  Table seguridad.se_cliente_audiencia ******/
 CREATE TABLE seguridad.se_cliente_audiencia
 (
-  ac_id                  integer      NOT NULL,
+  oc_id                  integer      NOT NULL,
   au_id                  integer      NOT NULL,
   ca_usuario_ing         varchar(16)  NOT NULL,
   ca_fecha_ing           timestamp without time zone NOT NULL,
   ca_usuario_act         varchar(16)  NULL,
   ca_fecha_act           timestamp without time zone NULL,
   ca_estado              varchar(5)   NOT NULL,
-  CONSTRAINT "PK_se_cliente_audiencia" PRIMARY KEY (ac_id, au_id),
-  CONSTRAINT "FK_se_cliente_audiencia_se_oauth_cliente_ac_id" FOREIGN KEY (ac_id) REFERENCES seguridad.se_oauth_cliente (ac_id),
+  CONSTRAINT "PK_se_cliente_audiencia" PRIMARY KEY (oc_id, au_id),
+  CONSTRAINT "FK_se_cliente_audiencia_se_oauth_cliente_oc_id" FOREIGN KEY (oc_id) REFERENCES seguridad.se_oauth_cliente (oc_id),
   CONSTRAINT "FK_se_cliente_audiencia_se_audiencia_au_id" FOREIGN KEY (au_id) REFERENCES seguridad.se_audiencia (au_id)
 );
