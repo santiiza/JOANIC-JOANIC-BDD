@@ -48,14 +48,14 @@ INSERT INTO seguridad.se_servicio_audiencia(
 
 /******* TABLA seguridad.se_oauth_cliente ******/
 INSERT INTO seguridad.se_oauth_cliente(
-            ac_codigo,                  ac_descripcion,                                ac_usuario_ing, ac_fecha_ing, ac_estado)
+            oc_codigo,                  oc_descripcion,                                oc_usuario_ing, oc_fecha_ing, oc_estado)
     VALUES ('app-shell-joanic-angular', 'Aplicacion frontend de la aplicación JOANIC', 'admuser',      current_date, 'V');
  
 /******* TABLA seguridad.se_cliente_audiencia ******/
 INSERT INTO seguridad.se_cliente_audiencia(
-            ac_id,                      au_id,
+            oc_id,                      au_id,
             ca_usuario_ing,             ca_fecha_ing, ca_estado)
-    VALUES ((select ac_id from seguridad.se_oauth_cliente where ac_codigo = 'app-shell-joanic-angular'), 
+    VALUES ((select oc_id from seguridad.se_oauth_cliente where oc_codigo = 'app-shell-joanic-angular'), 
             (select au_id from seguridad.se_audiencia where au_codigo = 'jn-security-api'),
             'admuser',                  current_date, 'V');
  
