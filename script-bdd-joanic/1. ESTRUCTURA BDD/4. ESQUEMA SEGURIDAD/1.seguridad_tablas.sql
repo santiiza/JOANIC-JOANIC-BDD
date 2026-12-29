@@ -15,8 +15,6 @@ CREATE TABLE seguridad.se_audiencia
   au_estado              varchar(5)   NOT NULL
 );
 /****** Índices para optimizar búsquedas ******/
-CREATE INDEX idx_se_audiencia_au_codigo
-    ON seguridad.se_audiencia (au_codigo);
 CREATE INDEX idx_se_audiencia_au_nombre
     ON seguridad.se_audiencia (au_nombre);
 
@@ -29,8 +27,6 @@ CREATE TABLE seguridad.se_servicio
   se_estado              varchar(5)   NOT NULL
 );
 /****** Índices para optimizar búsquedas ******/
-CREATE INDEX idx_se_servicio_se_codigo
-    ON seguridad.se_servicio (se_codigo);
 CREATE INDEX idx_se_servicio_se_nombre
     ON seguridad.se_servicio (se_nombre);
 
@@ -56,7 +52,7 @@ CREATE TABLE seguridad.se_servicio_audiencia
 CREATE TABLE seguridad.se_oauth_cliente
 (
   oc_id                  SERIAL       PRIMARY KEY,
-  oc_codigo              varchar(100) NOT NULL,
+  oc_codigo              varchar(100) NOT NULL UNIQUE,
   oc_descripcion         varchar(150) NOT NULL,
   oc_usuario_ing         varchar(16)  NOT NULL,
   oc_fecha_ing           timestamp without time zone NOT NULL,
