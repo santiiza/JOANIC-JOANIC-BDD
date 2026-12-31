@@ -78,3 +78,30 @@ CREATE TABLE seguridad.se_cliente_audiencia
   CONSTRAINT "FK_se_cliente_audiencia_se_oauth_cliente_oc_id" FOREIGN KEY (oc_id) REFERENCES seguridad.se_oauth_cliente (oc_id),
   CONSTRAINT "FK_se_cliente_audiencia_se_audiencia_au_id" FOREIGN KEY (au_id) REFERENCES seguridad.se_audiencia (au_id)
 );
+
+/****** Refresh tokens (only the SHA-256 hash is stored) ******/
+/* rt_estado: V = active, U = already used (rotated), R = revoked */
+CREATE TABLE IF NOT EXISTS seguridad.se_refresh_token
+(
+  rt_id           BIGSERIAL    PRIMARY KEY,
+  rt_hash         varchar(64)  NOT NULL UNIQUE,
+  rt_familia      varchar(36)  NOT NULL,
+  us_id           bigint       NOT NULL,
+  te_id           bigint       NOT NULL,
+  pe_id           bigint       NOT NULL,
+  em_id           integer      NOT NULL,
+  of_id           integer      NOT NULL,
+  ro_id           smallint     NOT NULL,
+  rt_fecha_ing    timestamp with time zone NOT NULL DEFAULT now(),
+  rt_fecha_exp    timestamp with time zone NOT NULL,
+  rt_fecha_uso    timestamp with time zone NULL,
+  rt_estado       varchar(5)   NOT NULL
+);
+
+/* One active session per user, even with simultaneous logins */
+CREATE UNIQUE INDEX IF NOT EXISTS uq_se_refresh_token_usuario_activo
+    ON seguridad.se_refresh_token (us_id) WHERE rt_estado = 'V';
+CREATE INDEX IF NOT EXISTS idx_se_refresh_token_familia
+    ON seguridad.se_refresh_token (rt_familia);
+CREATE INDEX IF NOT EXISTS idx_se_refresh_token_fecha_exp
+    ON seguridad.se_refresh_token (rt_fecha_exp);
